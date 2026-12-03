@@ -169,18 +169,40 @@
                         app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <com.google.android.material.button.MaterialButton
+            <LinearLayout
                 android:id="@+id/btnRules"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:minHeight="54dp"
-                android:text="@string/rules"
-                android:textAllCaps="false"
-                android:textColor="@color/textColor"
-                android:textSize="18sp"
-                app:backgroundTint="@color/darkTextColor"
-                app:cornerRadius="20dp" />
+                android:layout_margin="@dimen/choice_card_margin"
+                android:background="@drawable/rules_case"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:padding="16dp">
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:rotation="-7"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/toy_handbook" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="16dp"
+                    android:text="@string/rules"
+                    android:textColor="#FFE5B4"
+                    android:textStyle="bold"
+                    android:textSize="24sp" />
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginEnd="8dp"
+                    android:importantForAccessibility="no"
+                    android:rotation="180"
+                    app:tint="#FFE5B4"
+                    android:src="@drawable/ic_back" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </layout>

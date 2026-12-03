@@ -66,12 +66,12 @@
                         android:layout_height="48dp"
                         android:gravity="center"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        app:fontFamily="@font/dejavu_sans_bold"
                         android:text="@string/lang_armenian"
                         android:textColor="@color/darkTextColor"
                         app:autoSizeTextType="uniform"
                         app:autoSizeMinTextSize="10sp"
-                        app:autoSizeMaxTextSize="26sp"
+                        app:autoSizeMaxTextSize="22sp"
                         app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
                 <LinearLayout
@@ -103,12 +103,12 @@
                         android:layout_height="48dp"
                         android:gravity="center"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        app:fontFamily="@font/dejavu_sans_bold"
                         android:text="@string/lang_russian"
                         android:textColor="@color/darkTextColor"
                         app:autoSizeTextType="uniform"
                         app:autoSizeMinTextSize="10sp"
-                        app:autoSizeMaxTextSize="26sp"
+                        app:autoSizeMaxTextSize="22sp"
                         app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
                 <LinearLayout
@@ -140,12 +140,12 @@
                         android:layout_height="48dp"
                         android:gravity="center"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        app:fontFamily="@font/dejavu_sans_bold"
                         android:text="@string/lang_english"
                         android:textColor="@color/darkTextColor"
                         app:autoSizeTextType="uniform"
                         app:autoSizeMinTextSize="10sp"
-                        app:autoSizeMaxTextSize="26sp"
+                        app:autoSizeMaxTextSize="22sp"
                         app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
                 <LinearLayout
@@ -177,12 +177,12 @@
                         android:layout_height="48dp"
                         android:gravity="center"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        app:fontFamily="@font/dejavu_sans_bold"
                         android:text="@string/lang_spanish"
                         android:textColor="@color/darkTextColor"
                         app:autoSizeTextType="uniform"
                         app:autoSizeMinTextSize="10sp"
-                        app:autoSizeMaxTextSize="26sp"
+                        app:autoSizeMaxTextSize="22sp"
                         app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
