@@ -74,7 +74,7 @@
                         android:layout_weight="1"
                         android:padding="12dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_wordlist_dog" />
+                        android:src="@drawable/toy_fox" />
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
@@ -111,7 +111,7 @@
                         android:layout_weight="1"
                         android:padding="12dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_wordlist_places" />
+                        android:src="@drawable/toy_cottage" />
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
@@ -148,7 +148,7 @@
                         android:layout_weight="1"
                         android:padding="12dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_wordlist_prof" />
+                        android:src="@drawable/toy_medical_bag" />
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
@@ -185,7 +185,7 @@
                         android:layout_weight="1"
                         android:padding="12dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_rules_book" />
+                        android:src="@drawable/toy_handbook" />
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
