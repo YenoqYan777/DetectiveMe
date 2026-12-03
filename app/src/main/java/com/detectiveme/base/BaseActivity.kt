@@ -9,5 +9,4 @@ class BaseActivity : AppCompatActivity() {
         super.attachBaseContext(newBase)
     }
 
-
 }
