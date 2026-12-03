@@ -11,12 +11,12 @@ import java.util.*
 class LocaleHelper {
 
     fun setLocale(context: Context, localeToSet: String) {
-        val locale = Locale(localeToSet.toLowerCase())
+        val locale = Locale(localeToSet.lowercase(Locale.ROOT))
         val resources = context.resources
         val config = resources.configuration
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> {
-                val list = LocaleList.forLanguageTags(localeToSet.toLowerCase())
+                val list = LocaleList.forLanguageTags(localeToSet.lowercase(Locale.ROOT))
                 config.setLocales(list)
             }
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 -> config.setLocale(locale)
