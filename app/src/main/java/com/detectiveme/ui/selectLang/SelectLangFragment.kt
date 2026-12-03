@@ -11,7 +11,6 @@ import com.detectiveme.base.BaseFragment
 import com.detectiveme.base.BaseViewModel
 import com.detectiveme.databinding.FragmentSelectLangBinding
 import com.detectiveme.halper.LocaleHelper
-import kotlinx.android.synthetic.main.fragment_select_lang.*
 
 class SelectLangFragment : BaseFragment(R.layout.fragment_select_lang) {
     private lateinit var binding: FragmentSelectLangBinding

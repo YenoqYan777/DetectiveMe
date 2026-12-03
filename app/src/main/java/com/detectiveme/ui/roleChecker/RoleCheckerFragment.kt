@@ -18,7 +18,6 @@ import com.detectiveme.databinding.FragmentRoleCheckerBinding
 import com.detectiveme.halper.LocaleHelper
 import com.detectiveme.ui.roleChecker.RoleCheckerViewModel.Companion.wordToShow
 import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.InterstitialAd
 import com.google.android.gms.ads.MobileAds
 import java.util.*
 
@@ -30,7 +29,6 @@ class RoleCheckerFragment : BaseFragment(R.layout.fragment_role_checker) {
     private val viewModel: RoleCheckerViewModel by lazy {
         ViewModelProviders.of(this).get(RoleCheckerViewModel::class.java)
     }
-    private lateinit var mInterstitialAd: InterstitialAd
 
     private val args: RoleCheckerFragmentArgs by navArgs()
     private lateinit var KEY: String

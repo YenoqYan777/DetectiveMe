@@ -1,5 +1,6 @@
 package com.detectiveme
 
+import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
@@ -9,9 +10,11 @@ import android.view.View.VISIBLE
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import com.detectiveme.halper.LocaleHelper
-import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.InterstitialAd
+import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.LoadAdError
 
 class DetectiveMeApplication : Application() {
@@ -38,35 +41,39 @@ class DetectiveMeApplication : Application() {
         }
     }
 
-    fun initAd(context: Context, progressBar: View, bckgLoading: View) {
-        val mInterstitialAd = InterstitialAd(context)
-        mInterstitialAd.adUnitId = context.getString(R.string.key_full)
-        mInterstitialAd.loadAd(AdRequest.Builder().build())
-        val pulse: Animation = AnimationUtils.loadAnimation(context, R.anim.pulse)
+    fun showInterstitial(activity: Activity, progressBar: View, loadingBackground: View) {
+        fun hideLoading() {
+            progressBar.clearAnimation()
+            progressBar.visibility = GONE
+            loadingBackground.visibility = GONE
+        }
+
+        val pulse: Animation = AnimationUtils.loadAnimation(activity, R.anim.pulse)
         progressBar.startAnimation(pulse)
         progressBar.visibility = VISIBLE
-        bckgLoading.visibility = VISIBLE
-        mInterstitialAd.adListener = object : AdListener() {
-            override fun onAdLoaded() {
-                super.onAdLoaded()
-                if (mInterstitialAd.isLoaded) {
-                    mInterstitialAd.show()
+        loadingBackground.visibility = VISIBLE
+
+        InterstitialAd.load(
+            activity,
+            activity.getString(R.string.key_full),
+            AdRequest.Builder().build(),
+            object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    if (activity.isFinishing || activity.isDestroyed || !progressBar.isAttachedToWindow) {
+                        hideLoading()
+                        return
+                    }
+
+                    ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                        override fun onAdDismissedFullScreenContent() = hideLoading()
+
+                        override fun onAdFailedToShowFullScreenContent(error: AdError) = hideLoading()
+                    }
+                    ad.show(activity)
                 }
-            }
 
-            override fun onAdFailedToLoad(p0: LoadAdError?) {
-                super.onAdFailedToLoad(p0)
-                progressBar.animation = null
-                progressBar.visibility = GONE
-                bckgLoading.visibility = GONE
+                override fun onAdFailedToLoad(error: LoadAdError) = hideLoading()
             }
-
-            override fun onAdClosed() {
-                super.onAdClosed()
-                progressBar.animation = null
-                progressBar.visibility = GONE
-                bckgLoading.visibility = GONE
-            }
-        }
+        )
     }
 }
