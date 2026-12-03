@@ -7,7 +7,7 @@
     <string name="continue_arm" translatable="false">Շարունակել Հայերեն</string>
     <string name="continue_ru" translatable="false">Продолжить на Русском</string>
     <string name="continue_us" translatable="false">Continue in English</string>
-    <string name="continue_es" translatable="false">Continuar en Español</string>
+    <string name="continue_es" translatable="false">Continuar en español</string>
     <string name="professions">Professions</string>
     <string name="places">Places</string>
     <string name="animals">Animals</string>
@@ -221,4 +221,10 @@ You always have to answer correctly. You can answer approximate, not very specif
 </string>
 
 
+    <string name="remove_player">Remove a player</string>
+    <string name="add_player">Add a player</string>
+    <string name="remove_spy">Remove a spy</string>
+    <string name="add_spy">Add a spy</string>
+    <string name="remove_minute">Subtract one minute</string>
+    <string name="add_minute">Add one minute</string>
 </resources>

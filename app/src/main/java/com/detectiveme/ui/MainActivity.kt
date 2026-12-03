@@ -48,7 +48,7 @@ class MainActivity : AppCompatActivity() {
         super.onRestart()
     }
     override fun onResume() {
-        LocaleHelper().setLocale(this, sharedPreferences.getString(LANG_KEY, "hy")!!)
+        LocaleHelper().setLocale(this, sharedPreferences.getString(LANG_KEY, "en")!!)
         super.onResume()
     }
 

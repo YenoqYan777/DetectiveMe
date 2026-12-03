@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">DetectiveMe</string>
+  <string name="start">Empezar</string>
+  <string name="time_minutes">Tiempo (minutos)</string>
+  <string name="show">Mostrar</string>
+  <string name="hide">Ocultar</string>
+  <string name="total_players">Jugadores en total</string>
+  <string name="spies_from_total">Espías</string>
+  <string name="player_count">Número de jugadores</string>
+  <string name="word_list">Lista de palabras</string>
+  <string name="choose">Elige</string>
+  <string name="rules">Reglas</string>
+  <string name="animals">Animales</string>
+  <string name="places">Lugares</string>
+  <string name="professions">Profesiones</string>
+  <string name="spy">Espía</string>
+  <string name="moreNumberErrorMessage">Debe haber menos espías que jugadores.</string>
+  <string name="finish">Terminar</string>
+  <string name="start_timer">Iniciar temporizador</string>
+  <string name="stop_timer">Terminar</string>
+  <string name="rulesFull">Elige una categoría, el número de jugadores, cuántos serán espías y la duración de la ronda. Pulsa «Empezar».\n\nPasa el teléfono de mano en mano. Cada jugador pulsa «Mostrar», lee su papel en secreto y pulsa «Ocultar» antes de pasar el teléfono. Todos ven la misma palabra, salvo quienes reciben el papel de espía.\n\nCuando todos hayan visto su papel, pulsa «Iniciar temporizador». Por turnos, haz una pregunta sobre la palabra. Quien responda elige a la siguiente persona, pero no puede devolverle la pregunta a quien acaba de hacérsela.\n\nResponde con sinceridad. Da suficientes pistas para que los demás entiendan tu respuesta sin revelar la palabra. No se permiten preguntas sobre cómo se escribe, como cuál es la primera letra o cuántas letras tiene.\n\nAl terminar el tiempo, levantad la mano y contad hasta tres. Señalad a la vez a la persona que creéis que es espía. Si acertáis, gana el grupo. Si os equivocáis, gana el espía.\n\nEl espía también puede intentar adivinar la palabra en cualquier momento. Si acierta, gana. Si se equivoca, pierde.</string>
+  <string-array name="animals">
+    <item>Caballo</item>
+    <item>Águila</item>
+    <item>Tiburón</item>
+    <item>Tigre</item>
+    <item>Serpiente</item>
+    <item>Gato</item>
+    <item>Perro</item>
+    <item>Araña</item>
+    <item>Lobo</item>
+    <item>Dinosaurio</item>
+    <item>Elefante</item>
+    <item>Leopardo</item>
+    <item>Cangrejo</item>
+    <item>León</item>
+    <item>Rana</item>
+    <item>Orangután</item>
+    <item>Mono</item>
+    <item>Cordero</item>
+    <item>Vaca</item>
+    <item>Pavo</item>
+    <item>Camello</item>
+    <item>Cabra</item>
+    <item>Foca</item>
+    <item>Delfín</item>
+    <item>Caballito de mar</item>
+    <item>Caracol</item>
+    <item>Halcón</item>
+    <item>Paloma</item>
+    <item>Pingüino</item>
+    <item>Hormiga</item>
+    <item>Abeja</item>
+    <item>Cerdo</item>
+    <item>Loro</item>
+    <item>Cebra</item>
+    <item>Burro</item>
+    <item>Jirafa</item>
+    <item>Flamenco</item>
+    <item>Panda</item>
+    <item>Canguro</item>
+    <item>Tigre</item>
+    <item>Conejo</item>
+    <item>Zorro</item>
+    <item>Oso</item>
+    <item>Pantera</item>
+    <item>Mamut</item>
+    <item>Avestruz</item>
+    <item>Rinoceronte</item>
+    <item>Visón</item>
+    <item>Hormiga</item>
+    <item>Cocodrilo</item>
+    <item>Murciélago</item>
+    <item>Mariposa</item>
+    <item>Gallina</item>
+  </string-array>
+  <string-array name="profs">
+    <item>Médico</item>
+    <item>Conductor</item>
+    <item>Astronauta</item>
+    <item>Cocinero</item>
+    <item>Policía</item>
+    <item>Docente</item>
+    <item>Actor</item>
+    <item>Arquitecto</item>
+    <item>Cantante</item>
+    <item>Dentista</item>
+    <item>Detective</item>
+    <item>Escritor</item>
+    <item>Agricultor</item>
+    <item>Piloto</item>
+    <item>Barbero</item>
+    <item>Fotógrafo</item>
+    <item>Científico</item>
+    <item>Bailarín</item>
+    <item>Cantante</item>
+    <item>Payaso</item>
+    <item>Payaso</item>
+    <item>Trabajador sexual</item>
+    <item>Joyero</item>
+    <item>Vendedor</item>
+    <item>Entrenador</item>
+    <item>Guía espiritual</item>
+    <item>Bloguero</item>
+    <item>Enfermero</item>
+    <item>Vinicultor</item>
+    <item>Diseñador</item>
+    <item>Maquillador</item>
+    <item>Manicurista</item>
+    <item>Especialista en marketing</item>
+    <item>Abogado</item>
+    <item>Financiero</item>
+    <item>Financiero</item>
+    <item>Psicólogo</item>
+    <item>Físico</item>
+    <item>Químico</item>
+    <item>Matemático</item>
+    <item>Modelo</item>
+    <item>Humorista</item>
+    <item>Herrero</item>
+    <item>Futbolista</item>
+    <item>Baloncestista</item>
+    <item>Actor</item>
+    <item>Mago</item>
+    <item>Bailarín</item>
+    <item>Reportero</item>
+    <item>Presentador</item>
+    <item>Comentarista de fútbol</item>
+    <item>Astronauta</item>
+    <item>Guardaespaldas</item>
+    <item>Abogado</item>
+    <item>Taxista</item>
+    <item>Niñera</item>
+    <item>Personal de limpieza</item>
+    <item>Personal de limpieza</item>
+    <item>Jardinero</item>
+    <item>Juez</item>
+    <item>Bibliotecario</item>
+    <item>Modelo</item>
+    <item>Soldado</item>
+    <item>Traductor</item>
+    <item>Camarero</item>
+    <item>Operador</item>
+    <item>Director</item>
+    <item>Meteorólogo</item>
+    <item>Economista</item>
+    <item>Transportista</item>
+  </string-array>
+  <string-array name="places">
+    <item>Iglesia</item>
+    <item>Patio</item>
+    <item>Escuela</item>
+    <item>Hotel</item>
+    <item>Casa de campo</item>
+    <item>El extranjero</item>
+    <item>Guardería</item>
+    <item>Biblioteca</item>
+    <item>Balcón</item>
+    <item>Montaña</item>
+    <item>Lago</item>
+    <item>Río</item>
+    <item>Playa</item>
+    <item>Isla</item>
+    <item>Piscina</item>
+    <item>Sótano</item>
+    <item>Baño</item>
+    <item>Selva</item>
+    <item>Monasterio</item>
+    <item>Monasterio</item>
+    <item>Cafetería</item>
+    <item>Circo</item>
+    <item>Ascensor</item>
+    <item>Zoológico</item>
+    <item>Disneyland</item>
+    <item>Edificio</item>
+    <item>Mercado</item>
+    <item>Farmacia</item>
+    <item>Restaurante</item>
+    <item>Cine</item>
+    <item>Teatro</item>
+    <item>Campo</item>
+    <item>Campo de fútbol</item>
+    <item>Banco</item>
+    <item>Prisión</item>
+    <item>Comisaría</item>
+    <item>Hospital</item>
+    <item>Vestíbulo</item>
+    <item>Universidad</item>
+    <item>Centro comercial</item>
+    <item>Pueblo</item>
+    <item>Ciudad</item>
+    <item>Estación de autobuses</item>
+    <item>Estadio</item>
+    <item>París</item>
+    <item>Londres</item>
+    <item>Nueva York</item>
+  </string-array>
+    <string name="remove_player">Quitar un jugador</string>
+    <string name="add_player">Añadir un jugador</string>
+    <string name="remove_spy">Quitar un espía</string>
+    <string name="add_spy">Añadir un espía</string>
+    <string name="remove_minute">Restar un minuto</string>
+    <string name="add_minute">Añadir un minuto</string>
+</resources>

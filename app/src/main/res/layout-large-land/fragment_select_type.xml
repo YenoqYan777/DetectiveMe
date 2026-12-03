@@ -11,7 +11,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/mainDarkBckg"
+        android:background="@drawable/game_background"
         tools:context=".ui.selectType.SelectTypeFragment">
 
         <TextView
@@ -79,7 +79,7 @@
                     android:backgroundTint="@color/animalWordlistColor"
                     android:foreground="?attr/selectableItemBackground"
                     app:cardCornerRadius="25dp"
-                    app:cardElevation="15dp"
+                    app:cardElevation="2dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
@@ -227,7 +227,7 @@
             android:layout_marginStart="64dp"
             android:layout_marginEnd="64dp"
             android:layout_marginBottom="16dp"
-            android:backgroundTint="@color/redColor"
+            android:backgroundTint="@color/darkTextColor"
             android:padding="8dp"
             android:text="@string/rules"
             android:textAllCaps="false"

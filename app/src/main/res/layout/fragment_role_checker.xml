@@ -6,7 +6,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/mainDarkBckg"
+        android:background="@drawable/game_background"
         tools:context=".ui.roleChecker.RoleCheckerFragment">
 
         <ImageView
@@ -28,7 +28,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:backgroundTint="@color/redColor"
+            android:backgroundTint="@color/darkTextColor"
+            android:textAllCaps="false"
             android:paddingLeft="35dp"
             android:paddingTop="10dp"
             android:paddingRight="35dp"
@@ -46,7 +47,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="64dp"
-            android:fontFamily="sans-serif-light"
+            android:fontFamily="sans-serif-medium"
             android:text="Horse"
             android:textAlignment="center"
             android:textColor="@color/darkTextColor"

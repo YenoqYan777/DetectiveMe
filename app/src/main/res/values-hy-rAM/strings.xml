@@ -211,4 +211,10 @@
 Միշտ պետք է պատասխանել ճիշտ։ Կարելի է պատասխանել մոտավոր, ոչ շատ կոնկրետ, սակայն ստելիս կարելի։
 -Արգելվում է տալ նմանատիպ հարցեր ֊ «Ի՛նչ է բառի առաջին տառը», «Քանի տառից է բաղկացած բառը», և այլն։
 </string>
+    <string name="remove_player">Պակասեցնել խաղացողների թիվը</string>
+    <string name="add_player">Ավելացնել խաղացող</string>
+    <string name="remove_spy">Պակասեցնել լրտեսների թիվը</string>
+    <string name="add_spy">Ավելացնել լրտես</string>
+    <string name="remove_minute">Պակասեցնել մեկ րոպե</string>
+    <string name="add_minute">Ավելացնել մեկ րոպե</string>
 </resources>

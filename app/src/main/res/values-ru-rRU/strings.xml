@@ -211,4 +211,10 @@
 Всегда нужно отвечать правильно. Вы можете ответить приблизительно, не очень конкретно, но можете ответить.
 - Запрещено задавать такие вопросы - «Какая первая буква слова», «Из скольких букв состоит слово» и т. Д.
 </string>
+    <string name="remove_player">Убрать игрока</string>
+    <string name="add_player">Добавить игрока</string>
+    <string name="remove_spy">Убрать шпиона</string>
+    <string name="add_spy">Добавить шпиона</string>
+    <string name="remove_minute">Убавить минуту</string>
+    <string name="add_minute">Добавить минуту</string>
 </resources>
