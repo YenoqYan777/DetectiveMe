@@ -1,0 +1,7 @@
+<resources>
+    <dimen name="selection_hero_height">112dp</dimen>
+    <dimen name="selection_icon_size">48dp</dimen>
+    <dimen name="selection_padding">12dp</dimen>
+    <dimen name="choice_card_margin">8dp</dimen>
+    <dimen name="choice_card_padding">8dp</dimen>
+</resources>

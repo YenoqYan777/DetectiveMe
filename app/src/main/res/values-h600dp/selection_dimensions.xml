@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="selection_hero_height">165dp</dimen>
+    <dimen name="selection_icon_size">56dp</dimen>
+    <dimen name="selection_padding">16dp</dimen>
+</resources>

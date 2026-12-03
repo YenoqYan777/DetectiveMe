@@ -1,7 +1,6 @@
 package com.detectiveme.ui.viewRules
 
 import android.content.Context
-import android.content.pm.ActivityInfo
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -34,7 +33,6 @@ class ViewRulesFragment : BaseFragment(R.layout.fragment_view_rules) {
             requireActivity().getSharedPreferences(sharedPrefFile, Context.MODE_PRIVATE)
                 .getString(LANG_KEY, "en")!!
         )
-        requireActivity().requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
 
     }
     override fun onCreateView(

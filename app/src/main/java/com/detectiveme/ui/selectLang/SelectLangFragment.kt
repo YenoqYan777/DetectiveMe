@@ -2,7 +2,6 @@ package com.detectiveme.ui.selectLang
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.ViewModelProviders
@@ -27,7 +26,6 @@ class SelectLangFragment : BaseFragment(R.layout.fragment_select_lang) {
             requireActivity().getSharedPreferences(sharedPrefFile, Context.MODE_PRIVATE)
                 .getString(LANG_KEY, "en")!!
         )
-        requireActivity().requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
 
     }
 

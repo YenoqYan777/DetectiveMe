@@ -1,7 +1,6 @@
 package com.detectiveme.ui.roleChecker
 
 import android.content.Context
-import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.LayoutInflater
@@ -58,7 +57,6 @@ class RoleCheckerFragment : BaseFragment(R.layout.fragment_role_checker) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        requireActivity().requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         LocaleHelper().setLocale(
             requireContext(),
             requireActivity().getSharedPreferences(sharedPrefFile, Context.MODE_PRIVATE)

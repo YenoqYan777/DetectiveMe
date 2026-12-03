@@ -1,7 +1,6 @@
 package com.detectiveme.ui.playerCount
 
 import android.content.Context
-import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -39,11 +38,6 @@ class PlayerCountFragment : BaseFragment(R.layout.fragment_player_count) {
 
     }
 
-    override fun onStart() {
-        super.onStart()
-        requireActivity().requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-
-    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding = FragmentPlayerCountBinding.bind(view)

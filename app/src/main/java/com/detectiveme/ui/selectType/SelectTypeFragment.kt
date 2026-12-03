@@ -1,7 +1,6 @@
 package com.detectiveme.ui.selectType
 
 import android.content.Context
-import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -31,7 +30,6 @@ class SelectTypeFragment : BaseFragment(R.layout.fragment_select_type) {
             requireActivity().getSharedPreferences(sharedPrefFile, Context.MODE_PRIVATE)
                 .getString(LANG_KEY, "en")!!
         )
-        requireActivity().requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
 
     }
 
