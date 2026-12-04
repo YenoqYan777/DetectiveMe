@@ -104,6 +104,7 @@
 
                         <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnAddTotal"
+                            android:onClick="@{() -> viewModel.updateTotalPlayers(true)}"
                             style="@style/CounterEnd"
                             android:background="@drawable/counter_plus"
                             android:contentDescription="@string/add_player"
@@ -140,6 +141,7 @@
 
                         <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnAddFake"
+                            android:onClick="@{() -> viewModel.updateTotalSpies(true)}"
                             style="@style/CounterEnd"
                             android:background="@drawable/counter_plus"
                             android:contentDescription="@string/add_spy"
@@ -176,6 +178,7 @@
 
                         <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnAddMinute"
+                            android:onClick="@{() -> viewModel.updateTotalMins(true)}"
                             style="@style/CounterEnd"
                             android:background="@drawable/counter_plus"
                             android:contentDescription="@string/add_minute"
