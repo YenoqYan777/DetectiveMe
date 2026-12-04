@@ -9,27 +9,43 @@ import androidx.navigation.fragment.navArgs
 import com.detectiveme.R
 import com.detectiveme.databinding.FragmentRoleCheckerBinding
 import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.MobileAds
 
 class RoleCheckerFragment : Fragment(R.layout.fragment_role_checker) {
+
     private val round: RoleCheckerViewModel by viewModels()
     private val args: RoleCheckerFragmentArgs by navArgs()
-    private var binding: FragmentRoleCheckerBinding? = null
+
+    private var _binding: FragmentRoleCheckerBinding? = null
+    private val binding get() = _binding!!
+
     private val tick = Runnable { render() }
 
+    private val loadAdRunnable = Runnable {
+        _binding?.adView?.loadAd(AdRequest.Builder().build())
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val ui = FragmentRoleCheckerBinding.bind(view)
-        binding = ui
+        super.onViewCreated(view, savedInstanceState)
+        _binding = FragmentRoleCheckerBinding.bind(view)
+
         val words = when (args.wordList) {
             "animals" -> R.array.animals
             "profs" -> R.array.profs
             else -> R.array.places
         }
-        round.initialize(resources.getStringArray(words), args.players[0], args.players[1])
-        MobileAds.initialize(requireContext()) {}
-        ui.adView.loadAd(AdRequest.Builder().build())
-        ui.btnSeeHide.setOnClickListener {
-            round.advance(args.players[2])
+
+        round.initialize(
+            words = resources.getStringArray(words),
+            players = args.players[0],
+            spyCount = args.players[1]
+        )
+
+        // Defer banner ad load slightly so fragment transition animations stay smooth
+        view.postDelayed(loadAdRunnable, 200L)
+
+        binding.txtRole.visibility = View.INVISIBLE
+        binding.btnSeeHide.setOnClickListener {
+            round.advance(minutes = args.players[2])
             render()
         }
     }
@@ -40,16 +56,22 @@ class RoleCheckerFragment : Fragment(R.layout.fragment_role_checker) {
     }
 
     private fun render() {
-        val ui = binding ?: return
+        val ui = _binding ?: return
         ui.root.removeCallbacks(tick)
+
         val phase = round.phase
         val seconds = round.remainingSeconds
+
         if (phase == RoundPhase.FINISHED || (phase == RoundPhase.TIMING && seconds == 0L)) {
             val nav = findNavController()
-            if (isResumed && nav.currentDestination?.id == R.id.roleCheckerFragment) nav.popBackStack()
+            if (isResumed && nav.currentDestination?.id == R.id.roleCheckerFragment) {
+                nav.popBackStack()
+            }
             return
         }
+
         ui.txtRole.visibility = if (phase == RoundPhase.HIDDEN) View.INVISIBLE else View.VISIBLE
+
         when (phase) {
             RoundPhase.HIDDEN -> {
                 ui.txtRole.text = ""
@@ -66,20 +88,23 @@ class RoleCheckerFragment : Fragment(R.layout.fragment_role_checker) {
             RoundPhase.TIMING -> {
                 ui.txtRole.text = "%d:%02d".format(seconds / 60, seconds % 60)
                 ui.btnSeeHide.setText(R.string.finish)
-                ui.root.postDelayed(tick, 1000)
+                ui.root.postDelayed(tick, 1000L)
             }
             RoundPhase.FINISHED -> Unit
         }
     }
 
     override fun onPause() {
-        binding?.root?.removeCallbacks(tick)
+        _binding?.root?.removeCallbacks(tick)
+        _binding?.root?.removeCallbacks(loadAdRunnable)
         super.onPause()
     }
 
     override fun onDestroyView() {
-        binding?.adView?.destroy()
-        binding = null
+        _binding?.root?.removeCallbacks(tick)
+        _binding?.root?.removeCallbacks(loadAdRunnable)
+        _binding?.adView?.destroy()
+        _binding = null
         super.onDestroyView()
     }
 }

@@ -7,7 +7,6 @@ import com.detectiveme.R
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.detectiveme.databinding.FragmentSelectTypeBinding
-import com.detectiveme.halper.LocaleHelper
 
 
 class SelectTypeFragment : Fragment(R.layout.fragment_select_type) {
@@ -16,12 +15,6 @@ class SelectTypeFragment : Fragment(R.layout.fragment_select_type) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        LocaleHelper().setLocale(
-            requireContext(),
-            requireActivity().getSharedPreferences(sharedPrefFile, Context.MODE_PRIVATE)
-                .getString(LANG_KEY, "en")!!
-        )
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

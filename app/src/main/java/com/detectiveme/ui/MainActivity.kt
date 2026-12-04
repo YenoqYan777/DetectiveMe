@@ -11,7 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import com.detectiveme.R
-import com.detectiveme.halper.LocaleHelper
+import com.detectiveme.helper.LocaleHelper
 
 
 class MainActivity : AppCompatActivity() {
@@ -20,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var sharedPreferences: SharedPreferences
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
+        LocaleHelper.applySavedLocale(this)
         super.onCreate(savedInstanceState)
         if (android.os.Build.VERSION.SDK_INT >= 35) {
             WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -40,25 +41,15 @@ class MainActivity : AppCompatActivity() {
             Context.MODE_PRIVATE
         )
         if (sharedPreferences.getString(LANG_KEY, "en") != null) {
-            LocaleHelper().setLocale(
+            LocaleHelper.setLocale(
                 this,
                 sharedPreferences.getString(LANG_KEY, "en")!!
             )
         } else{
-            LocaleHelper().setLocale(
+            LocaleHelper.setLocale(
                 this,
                 "en"
             )
         }
     }
-
-    override fun onRestart() {
-        LocaleHelper().setLocale(this, sharedPreferences.getString(LANG_KEY, "en")!!)
-        super.onRestart()
-    }
-    override fun onResume() {
-        LocaleHelper().setLocale(this, sharedPreferences.getString(LANG_KEY, "en")!!)
-        super.onResume()
-    }
-
 }

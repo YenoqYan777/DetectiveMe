@@ -1,32 +1,29 @@
-package com.detectiveme.halper
+package com.detectiveme.helper
 
-import android.app.Activity
 import android.content.Context
-import android.content.res.Configuration
-import android.os.Build
-import android.os.LocaleList
-import java.util.*
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 
+object LocaleHelper {
+    private const val PREF_FILE = "kotlinsharedpreference"
+    private const val KEY_LANG = "lang"
 
-class LocaleHelper {
+    fun setLocale(context: Context, languageCode: String) {
+        val prefs = context.applicationContext.getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
+        prefs.edit().putString(KEY_LANG, languageCode).apply()
 
-    fun setLocale(context: Context, localeToSet: String) {
-        val locale = Locale(localeToSet.lowercase(Locale.ROOT))
-        val resources = context.resources
-        val config = resources.configuration
-        when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> {
-                val list = LocaleList.forLanguageTags(localeToSet.lowercase(Locale.ROOT))
-                config.setLocales(list)
-            }
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 -> config.setLocale(locale)
-            else -> config.locale = locale
+        val targetLocales = LocaleListCompat.forLanguageTags(languageCode)
+        if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != targetLocales.toLanguageTags()) {
+            AppCompatDelegate.setApplicationLocales(targetLocales)
         }
+    }
 
-        resources.updateConfiguration(config, resources.displayMetrics)
-        val appContext = context.applicationContext
-        if (context !== appContext) {
-            setLocale(appContext, localeToSet)
+    fun applySavedLocale(context: Context) {
+        val prefs = context.applicationContext.getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
+        val savedLang = prefs.getString(KEY_LANG, null) ?: return
+        val targetLocales = LocaleListCompat.forLanguageTags(savedLang)
+        if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != targetLocales.toLanguageTags()) {
+            AppCompatDelegate.setApplicationLocales(targetLocales)
         }
     }
 }

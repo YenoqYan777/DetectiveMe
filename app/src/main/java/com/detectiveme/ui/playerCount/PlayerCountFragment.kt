@@ -12,7 +12,6 @@ import com.detectiveme.R
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.detectiveme.databinding.FragmentPlayerCountBinding
-import com.detectiveme.halper.LocaleHelper
 import com.detectiveme.ui.playerCount.PlayerCountViewModel.Companion.activityOpenCount
 
 
@@ -26,12 +25,6 @@ class PlayerCountFragment : Fragment(R.layout.fragment_player_count) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        LocaleHelper().setLocale(
-            requireContext(),
-            requireActivity().getSharedPreferences(sharedPrefFile, Context.MODE_PRIVATE)
-                .getString(LANG_KEY, "en")!!
-        )
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

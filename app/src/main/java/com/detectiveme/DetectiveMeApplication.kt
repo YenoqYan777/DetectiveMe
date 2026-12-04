@@ -4,11 +4,12 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
-import com.detectiveme.halper.LocaleHelper
+import com.detectiveme.helper.LocaleHelper
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.MobileAds
 
 class DetectiveMeApplication : Application() {
 
@@ -17,21 +18,10 @@ class DetectiveMeApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        val sharedPreferences: SharedPreferences = this.getSharedPreferences(
-            sharedPrefFile,
-            Context.MODE_PRIVATE
-        )
-        if (sharedPreferences.getString(LANG_KEY, "en") != null) {
-            LocaleHelper().setLocale(
-                applicationContext,
-                sharedPreferences.getString(LANG_KEY, "en")!!
-            )
-        } else {
-            LocaleHelper().setLocale(
-                applicationContext,
-                "en"
-            )
-        }
+        LocaleHelper.applySavedLocale(this)
+
+        MobileAds.initialize(this) {}
+        preloadInterstitial()
     }
 
     private var interstitial: InterstitialAd? = null
@@ -41,7 +31,8 @@ class DetectiveMeApplication : Application() {
     fun preloadInterstitial() {
         if (loading) return
         loading = true
-        InterstitialAd.load(this, getString(R.string.key_full), AdRequest.Builder().build(),
+        InterstitialAd.load(
+            this, getString(R.string.key_full), AdRequest.Builder().build(),
             object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(ad: InterstitialAd) {
                     loading = false
@@ -60,7 +51,8 @@ class DetectiveMeApplication : Application() {
         val ad = interstitial ?: return
         interstitial = null
         if (android.os.SystemClock.elapsedRealtime() - loadedAt < 3_600_000 &&
-            !activity.isFinishing && !activity.isDestroyed) {
+            !activity.isFinishing && !activity.isDestroyed
+        ) {
             ad.show(activity)
         }
     }
