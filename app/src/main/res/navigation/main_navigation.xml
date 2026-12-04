@@ -13,10 +13,10 @@
         <action
             android:id="@+id/action_selectLangFragment_to_selectTypeFragment"
             app:destination="@id/selectTypeFragment"
-            app:enterAnim="@animator/nav_fade_in"
-            app:exitAnim="@animator/nav_fade_out"
-            app:popEnterAnim="@animator/nav_fade_in"
-            app:popExitAnim="@animator/nav_fade_out" />
+            app:enterAnim="@animator/nav_forward_in"
+            app:exitAnim="@animator/nav_recede"
+            app:popEnterAnim="@animator/nav_return_in"
+            app:popExitAnim="@animator/nav_back_out" />
     </fragment>
     <fragment
         android:id="@+id/selectTypeFragment"
@@ -26,18 +26,18 @@
         <action
             android:id="@+id/action_selectTypeFragment_to_playerCountFragment"
             app:destination="@id/playerCountFragment"
-            app:enterAnim="@animator/nav_fade_in"
-            app:exitAnim="@animator/nav_fade_out"
-            app:popEnterAnim="@animator/nav_fade_in"
-            app:popExitAnim="@animator/nav_fade_out" />
+            app:enterAnim="@animator/nav_forward_in"
+            app:exitAnim="@animator/nav_recede"
+            app:popEnterAnim="@animator/nav_return_in"
+            app:popExitAnim="@animator/nav_back_out" />
 
         <action
             android:id="@+id/action_selectTypeFragment_to_viewRulesFragment"
             app:destination="@id/viewRulesFragment"
-            app:enterAnim="@animator/nav_fade_in"
-            app:exitAnim="@animator/nav_fade_out"
-            app:popEnterAnim="@animator/nav_fade_in"
-            app:popExitAnim="@animator/nav_fade_out" />
+            app:enterAnim="@animator/nav_rise_in"
+            app:exitAnim="@animator/nav_recede"
+            app:popEnterAnim="@animator/nav_return_in"
+            app:popExitAnim="@animator/nav_drop_out" />
 
     </fragment>
     <fragment
@@ -48,11 +48,11 @@
         <action
             android:id="@+id/action_playerCountFragment_to_roleCheckerFragment"
             app:destination="@id/roleCheckerFragment"
-            app:enterAnim="@animator/nav_fade_in"
-            app:exitAnim="@animator/nav_fade_out"
+            app:enterAnim="@animator/nav_rise_in"
+            app:exitAnim="@animator/nav_recede"
             app:launchSingleTop="true"
-            app:popEnterAnim="@animator/nav_fade_in"
-            app:popExitAnim="@animator/nav_fade_out" />
+            app:popEnterAnim="@animator/nav_return_in"
+            app:popExitAnim="@animator/nav_drop_out" />
         <argument
             android:name="wordList"
             app:argType="string" />
