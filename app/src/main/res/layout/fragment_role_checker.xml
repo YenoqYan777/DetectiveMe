@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="64dp"
             android:fontFamily="sans-serif-medium"
-            android:text="Horse"
+            tools:text="Horse"
             android:textAlignment="center"
             android:textColor="@color/darkTextColor"
             android:textSize="35sp"

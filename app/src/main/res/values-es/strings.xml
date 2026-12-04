@@ -19,7 +19,6 @@
   <string name="finish">Terminar</string>
   <string name="start_timer">Iniciar temporizador</string>
   <string name="stop_timer">Terminar</string>
-  <string name="rulesFull">Elige una categoría, el número de jugadores, cuántos serán espías y la duración de la ronda. Pulsa «Empezar».\n\nPasa el teléfono de mano en mano. Cada jugador pulsa «Mostrar», lee su papel en secreto y pulsa «Ocultar» antes de pasar el teléfono. Todos ven la misma palabra, salvo quienes reciben el papel de espía.\n\nCuando todos hayan visto su papel, pulsa «Iniciar temporizador». Por turnos, haz una pregunta sobre la palabra. Quien responda elige a la siguiente persona, pero no puede devolverle la pregunta a quien acaba de hacérsela.\n\nResponde con sinceridad. Da suficientes pistas para que los demás entiendan tu respuesta sin revelar la palabra. No se permiten preguntas sobre cómo se escribe, como cuál es la primera letra o cuántas letras tiene.\n\nAl terminar el tiempo, levantad la mano y contad hasta tres. Señalad a la vez a la persona que creéis que es espía. Si acertáis, gana el grupo. Si os equivocáis, gana el espía.\n\nEl espía también puede intentar adivinar la palabra en cualquier momento. Si acierta, gana. Si se equivoca, pierde.</string>
   <string-array name="animals">
     <item>Caballo</item>
     <item>Águila</item>
@@ -50,7 +49,7 @@
     <item>Halcón</item>
     <item>Paloma</item>
     <item>Pingüino</item>
-    <item>Hormiga</item>
+    <item>Cucaracha</item>
     <item>Abeja</item>
     <item>Cerdo</item>
     <item>Loro</item>
@@ -95,7 +94,7 @@
     <item>Científico</item>
     <item>Bailarín</item>
     <item>Cantante</item>
-    <item>Payaso</item>
+    <item>Masajista</item>
     <item>Payaso</item>
     <item>Trabajador sexual</item>
     <item>Joyero</item>
@@ -111,13 +110,13 @@
     <item>Especialista en marketing</item>
     <item>Abogado</item>
     <item>Financiero</item>
-    <item>Financiero</item>
     <item>Psicólogo</item>
     <item>Físico</item>
     <item>Químico</item>
     <item>Matemático</item>
     <item>Modelo</item>
     <item>Humorista</item>
+    <item>Obrero</item>
     <item>Herrero</item>
     <item>Futbolista</item>
     <item>Baloncestista</item>
@@ -145,7 +144,7 @@
     <item>Director</item>
     <item>Meteorólogo</item>
     <item>Economista</item>
-    <item>Transportista</item>
+    <item>Repartidor</item>
   </string-array>
   <string-array name="places">
     <item>Iglesia</item>
@@ -167,7 +166,7 @@
     <item>Baño</item>
     <item>Selva</item>
     <item>Monasterio</item>
-    <item>Monasterio</item>
+    <item>Sala de profesores</item>
     <item>Cafetería</item>
     <item>Circo</item>
     <item>Ascensor</item>
@@ -202,4 +201,23 @@
     <string name="add_spy">Añadir un espía</string>
     <string name="remove_minute">Restar un minuto</string>
     <string name="add_minute">Añadir un minuto</string>
+
+
+  <!-- Single string version -->
+
+  <!-- Split sections version -->
+  <string name="rules_intro">Solo los espías desconocen la palabra secreta. Haz preguntas para descubrir a un espía antes de que adivine la palabra.</string>
+
+  <string name="rules_step1_title">1. Preparación y roles</string>
+  <string name="rules_step1_body">Elige una categoría, el número de jugadores y espías y la duración de la ronda. Toca %1$s.\n\nPasa el teléfono de mano en mano. Cada persona toca %2$s, mira la pantalla en privado y toca %3$s antes de pasar el teléfono. Los espías ven «%4$s» en lugar de la palabra. Cuando todos estén listos, toca %5$s.</string>
+
+  <string name="rules_step2_title">2. Ronda de preguntas</string>
+  <string name="rules_step2_body">Hazle una pregunta a otro jugador sobre la palabra secreta. Después de responder, ese jugador elige a quién preguntar. Puede elegir a cualquiera salvo a quien acaba de hacerle la pregunta.</string>
+
+  <string name="rules_step3_title">3. Cómo dar pistas</string>
+  <string name="rules_step3_body">Responde con sinceridad. Da pistas que demuestren que conoces la palabra sin ponérselo fácil a los espías. No se permiten preguntas sobre la primera letra, la ortografía o el número de sílabas.</string>
+
+  <string name="rules_step4_title">4. Ganar y perder</string>
+  <string name="rules_step4_body">Un espía puede decir la palabra en voz alta en cualquier momento. Si acierta, gana la ronda. Si se equivoca, pierde.\n\nCuando se acabe el tiempo, todos levantan la mano y, a la cuenta de tres, señalan a un sospechoso. Si la mayoría señala a un espía, gana el grupo. Si señala a otro jugador o hay empate, ganan los espías.</string>
+
 </resources>

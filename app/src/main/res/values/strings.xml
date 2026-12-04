@@ -22,9 +22,9 @@
     <string name="show">Show</string>
     <string name="hide">Hide</string>
     <string name="spy">Spy</string>
-    <string name="moreNumberErrorMessage">Spies should be less than total players</string>
+    <string name="moreNumberErrorMessage">Choose fewer spies than players.</string>
     <string name="finish">Finish</string>
-    <string name="start_timer">Start Time</string>
+    <string name="start_timer">Start Timer</string>
     <string name="stop_timer">Finish</string>
 
 
@@ -51,14 +51,14 @@
         <item>Turkey</item>
         <item>Camel</item>
         <item>Goat</item>
-        <item>Sea calf</item>
+        <item>Seal</item>
         <item>Dolphin</item>
-        <item>Sea Horse</item>
+        <item>Seahorse</item>
         <item>Snail</item>
         <item>Falcon</item>
         <item>Pigeon</item>
         <item>Penguin</item>
-        <item>Ant</item>
+        <item>Cockroach</item>
         <item>Bee</item>
         <item>Pig</item>
         <item>Parrot</item>
@@ -90,7 +90,7 @@
         <item>Driver</item>
         <item>Astronaut</item>
         <item>Chef</item>
-        <item>Police</item>
+        <item>Police officer</item>
         <item>Teacher</item>
         <item>Actor</item>
         <item>Architect</item>
@@ -105,29 +105,29 @@
         <item>Scientist</item>
         <item>Dancer</item>
         <item>Singer</item>
-        <item>Clown</item>
+        <item>Massage therapist</item>
         <item>Clown</item>
         <item>Prostitute</item>
         <item>Jeweler</item>
         <item>Seller</item>
         <item>Coach</item>
-        <item>Spiritual</item>
+        <item>Spiritual adviser</item>
         <item>Blogger</item>
         <item>Nurse</item>
         <item>Winemaker</item>
         <item>Designer</item>
         <item>Makeup artist</item>
-        <item>Manicure</item>
+        <item>Manicurist</item>
         <item>Marketer</item>
         <item>Lawyer</item>
-        <item>Financier</item>
         <item>Financier</item>
         <item>Psychologist</item>
         <item>Physicist</item>
         <item>Chemist</item>
         <item>Mathematician</item>
         <item>Model</item>
-        <item>Humorist</item>
+        <item>Comedian</item>
+        <item>Laborer</item>
         <item>Blacksmith</item>
         <item>Football player</item>
         <item>Basketball player</item>
@@ -155,7 +155,7 @@
         <item>Director</item>
         <item>Meteorologist</item>
         <item>Economist</item>
-        <item>Shipper</item>
+        <item>Courier</item>
     </string-array>
 
 
@@ -166,7 +166,7 @@
         <item>Hotel</item>
         <item>Cottage</item>
         <item>Abroad</item>
-        <item>Kinder Garden</item>
+        <item>Kindergarten</item>
         <item>Library</item>
         <item>Balcony</item>
         <item>Mountain</item>
@@ -179,7 +179,7 @@
         <item>Bathroom</item>
         <item>Jungle</item>
         <item>Monastery</item>
-        <item>Monastery</item>
+        <item>Staff room</item>
         <item>Cafe</item>
         <item>Circus</item>
         <item>Elevator</item>
@@ -195,7 +195,7 @@
         <item>Soccer field</item>
         <item>Bank</item>
         <item>Prison</item>
-        <item>Police</item>
+        <item>Police station</item>
         <item>Hospital</item>
         <item>Hall</item>
         <item>University</item>
@@ -209,17 +209,23 @@
         <item>New York</item>
     </string-array>
 
-    <string name="rulesFull">"Detective Game" is a fun, entertaining game, it is convenient to play during friendly meetings.
-Enter the number of players and the duration of the game, click "start". Then, in turn, each player picks up the phone, presses "show", looks at the word, presses "hide", passes the phone to the other player, and so on, until everyone gets the word. Then click "start time".
-Each time the program shows the players a word from the selected dictionary. Everyone has the same word, except for one whose word "Spy" is used instead. Then the players try to find out who the spy is by asking each other questions, and the spy tries to guess the word during that Q&amp;A. As soon as the time is up, voting begins, everyone keeps their hands up, after 3 seconds everyone points at the same time to the player they suspect as a spy. If the players correctly found the spy as a result of the voting, the spy loses. In case of wrong voting, the spy wins. After the voting, the game ends.
-If during the game the spy guesses the word, he can just say the word and win at any moment. In case of announcing a wrong word, he will lose.
-During the question and answer session, the player should try to answer the question given to him. As much as possible, so that the spy can not immediately guess the word from his answer, but the other players understand the content of the answer.
-- The questions are asked one by one, each player answers the Question given to him and asks a question to whom he will want except the one who asked him the last question.
-- It is forbidden to lie while answering the question.
-You always have to answer correctly. You can answer approximate, not very specific, but you can answer.
-- It is forbidden to ask such questions - "What is the first letter of a word", "How many letters does a word consist of", etc.
-</string>
 
+    <!-- Single string version -->
+
+    <!-- Split sections version -->
+    <string name="rules_intro">Everyone knows the secret word except the spies. Ask questions to spot a spy before a spy guesses the word.</string>
+
+    <string name="rules_step1_title">1. Set up the round</string>
+    <string name="rules_step1_body">Choose a category, the number of players and spies, and the round length. Tap %1$s.\n\nPass the phone around. Each player taps %2$s, looks privately, then taps %3$s before passing it on. Spies see “%4$s” instead of the word. When everyone is ready, tap %5$s.</string>
+
+    <string name="rules_step2_title">2. Take turns asking questions</string>
+    <string name="rules_step2_body">Ask another player something about the secret word. After answering, that player asks someone else a question. They can choose anyone except the person who just asked them.</string>
+
+    <string name="rules_step3_title">3. Give clues carefully</string>
+    <string name="rules_step3_body">Answer honestly. Give the other players a reason to believe you know the word, but leave the spies guessing. Ask about the thing itself. Questions about its first letter, spelling, or number of syllables are off limits.</string>
+
+    <string name="rules_step4_title">4. Guess or vote</string>
+    <string name="rules_step4_body">A spy can guess the word aloud at any time. A correct guess wins the round for the spy. A wrong guess loses it.\n\nWhen time runs out, raise a hand. On the count of three, everyone points to a suspect. If a majority points to a spy, the group wins. A wrong vote or a tie gives the spies the win.</string>
 
     <string name="remove_player">Remove a player</string>
     <string name="add_player">Add a player</string>
