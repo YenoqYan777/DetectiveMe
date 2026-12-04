@@ -12,6 +12,8 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginBottom">24dp</item>
+        <item name="android:layout_marginLeft">12dp</item>
+        <item name="android:layout_marginRight">12dp</item>
         <item name="cardElevation">6dp</item>
         <item name="cardCornerRadius">17dp</item>
         <item name="cardPreventCornerOverlap">false</item>
@@ -19,19 +21,19 @@
     </style>
     <style name="CounterNumber">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_weight">1.3</item>
+        <item name="android:layout_weight">1.9</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:gravity">center</item>
-        <item name="android:minHeight">64dp</item>
+        <item name="android:minHeight">84dp</item>
         <item name="android:textColor">@color/darkTextColor</item>
         <item name="android:fontFamily">@font/dejavu_sans_bold</item>
-        <item name="android:textSize">30sp</item>
+        <item name="android:textSize">36sp</item>
     </style>
     <style name="CounterEnd">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:layout_height">match_parent</item>
-        <item name="android:minHeight">64dp</item>
+        <item name="android:minHeight">84dp</item>
         <item name="android:minWidth">48dp</item>
         <item name="android:padding">0dp</item>
         <item name="android:gravity">center</item>

@@ -13,7 +13,6 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/game_background"
         tools:context=".ui.playerCount.PlayerCountFragment">
 
         <TextView
@@ -59,6 +58,7 @@
             app:layout_constraintTop_toTopOf="@+id/txtPlayerCountChoose" />
 
         <ScrollView
+            android:fillViewport="true"
             app:layout_constraintWidth_max="440dp"
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -99,6 +99,9 @@
 
                         <TextView
                             android:id="@+id/numTotalPlayers"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="6dp"
+                            android:drawableBottom="@drawable/count_players"
                             style="@style/CounterNumber"
                             tools:text="3" />
 
@@ -112,6 +115,11 @@
 
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
 
                 <TextView
                     android:id="@+id/txtFakePlayers"
@@ -136,6 +144,9 @@
 
                         <TextView
                             android:id="@+id/numFakePlayers"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="6dp"
+                            android:drawableBottom="@drawable/count_spy"
                             style="@style/CounterNumber"
                             tools:text="3" />
 
@@ -149,6 +160,11 @@
 
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
 
                 <TextView
                     android:id="@+id/txtMinutes"
@@ -173,6 +189,9 @@
 
                         <TextView
                             android:id="@+id/numMinutes"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="6dp"
+                            android:drawableBottom="@drawable/count_timer"
                             style="@style/CounterNumber"
                             tools:text="3" />
 
@@ -187,6 +206,11 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnStart"
                     android:layout_width="match_parent"
@@ -198,7 +222,12 @@
                     android:textAllCaps="false"
                     android:textSize="20sp"
                     app:backgroundTint="@color/darkTextColor"
-                    app:cornerRadius="16dp" />
+                    app:icon="@drawable/count_play"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/mainDarkBckg"
+                    app:strokeWidth="3dp"
+                    app:strokeColor="#25616A"
+                    app:cornerRadius="28dp" />
             </LinearLayout>
         </ScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>
