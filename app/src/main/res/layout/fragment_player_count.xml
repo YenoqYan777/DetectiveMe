@@ -345,34 +345,5 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
         </ScrollView>
 
-        <ImageView
-            android:id="@+id/loadingBckg"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="#60000000"
-            android:clickable="true"
-            android:focusable="true"
-            android:translationZ="5dp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/imgLoading"
-            android:layout_width="100dp"
-            android:layout_height="120dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:src="@drawable/app_logo"
-            android:translationZ="7dp"
-            android:visibility="gone"
-            tools:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

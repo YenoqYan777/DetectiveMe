@@ -12,20 +12,21 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".ui.SplashActivity"
+        <activity android:name=".ui.MainActivity"
             android:screenOrientation="portrait"
             android:exported="true"
             android:theme="@style/SplashTheme"
-            android:configChanges="locale">
+            android:configChanges="locale" />
+        <activity-alias android:name=".ui.SplashActivity"
+            android:targetActivity=".ui.MainActivity"
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-        <activity android:name=".ui.MainActivity"
-            android:screenOrientation="portrait" />
+        </activity-alias>
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

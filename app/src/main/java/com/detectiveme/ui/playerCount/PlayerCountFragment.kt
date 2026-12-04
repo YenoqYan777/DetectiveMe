@@ -45,12 +45,10 @@ class PlayerCountFragment : BaseFragment(R.layout.fragment_player_count) {
         initViewModel()
 
         viewModel.activityOpened()
-        if (activityOpenCount % 4 == 0) {
-            (requireActivity().application as DetectiveMeApplication).showInterstitial(
-                requireActivity(),
-                binding.imgLoading,
-                binding.loadingBckg
-            )
+        val app = requireActivity().application as DetectiveMeApplication
+        when (activityOpenCount % 4) {
+            3 -> app.preloadInterstitial()
+            0 -> app.showReadyInterstitial(requireActivity())
         }
     }
 
