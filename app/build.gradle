@@ -40,12 +40,6 @@ android {
         }
     }
 }
-def versions = [
-        rxKotlin : "2.2.0",
-        rxJava   : "2.2.9",
-        rxAndroid: "2.1.1",
-        rxBinding: "2.2.0"
-]
 
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar"])
@@ -66,11 +60,5 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:23.6.0'
     implementation 'com.google.firebase:firebase-analytics:22.5.0'
     implementation 'com.google.firebase:firebase-crashlytics:19.4.4'
-
-    implementation "io.reactivex.rxjava2:rxandroid:${versions.rxAndroid}"
-    implementation "io.reactivex.rxjava2:rxjava:${versions.rxJava}"
-    implementation "io.reactivex.rxjava2:rxkotlin:${versions.rxKotlin}"
-    implementation "com.jakewharton.rxbinding2:rxbinding:${versions.rxBinding}"
-
 
 }

@@ -5,28 +5,24 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.navArgs
 import com.detectiveme.DetectiveMeApplication
 import com.detectiveme.R
-import com.detectiveme.base.BaseFragment
-import com.detectiveme.base.BaseViewModel
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.detectiveme.databinding.FragmentPlayerCountBinding
 import com.detectiveme.halper.LocaleHelper
 import com.detectiveme.ui.playerCount.PlayerCountViewModel.Companion.activityOpenCount
 
 
-class PlayerCountFragment : BaseFragment(R.layout.fragment_player_count) {
+class PlayerCountFragment : Fragment(R.layout.fragment_player_count) {
     private val sharedPrefFile = "kotlinsharedpreference"
     private val LANG_KEY = "lang"
 
-    private lateinit var binding: FragmentPlayerCountBinding
-    private val viewModel: PlayerCountViewModel by lazy {
-        ViewModelProviders.of(this).get(PlayerCountViewModel::class.java)
-    }
+    private val viewModel: PlayerCountViewModel by viewModels()
     private val args: PlayerCountFragmentArgs by navArgs()
 
-    override fun getViewModel(): BaseViewModel = viewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,9 +36,9 @@ class PlayerCountFragment : BaseFragment(R.layout.fragment_player_count) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding = FragmentPlayerCountBinding.bind(view)
-        onButtonsClickedListener()
-        initViewModel()
+        val binding = FragmentPlayerCountBinding.bind(view)
+        onButtonsClickedListener(binding)
+        initViewModel(binding)
 
         viewModel.activityOpened()
         val app = requireActivity().application as DetectiveMeApplication
@@ -52,7 +48,7 @@ class PlayerCountFragment : BaseFragment(R.layout.fragment_player_count) {
         }
     }
 
-    private fun initViewModel() {
+    private fun initViewModel(binding: FragmentPlayerCountBinding) {
         binding.viewModel = viewModel
         viewModel.totalPlayer.observe(viewLifecycleOwner, Observer {
             binding.numTotalPlayers.text = it.toString()
@@ -67,13 +63,16 @@ class PlayerCountFragment : BaseFragment(R.layout.fragment_player_count) {
     }
 
 
-    private fun onButtonsClickedListener() {
+    private fun onButtonsClickedListener(binding: FragmentPlayerCountBinding) {
         binding.btnBack.setOnClickListener {
-            viewModel.navigateBack()
+            findNavController().popBackStack()
         }
 
         binding.btnStart.setOnClickListener {
-            if (binding.numTotalPlayers.text.toString().toInt() <= binding.numFakePlayers.text.toString().toInt()) {
+            val nav = findNavController()
+            if (nav.currentDestination?.id != R.id.playerCountFragment) return@setOnClickListener
+            val players = viewModel.roundSettings()
+            if (players == null) {
                 Toast.makeText(
                     requireContext(),
                     requireActivity().resources.getString(R.string.moreNumberErrorMessage),
@@ -81,13 +80,7 @@ class PlayerCountFragment : BaseFragment(R.layout.fragment_player_count) {
                 ).show()
 
             } else {
-                val players = intArrayOf(
-                    binding.numTotalPlayers.text.toString().toInt(),
-                    binding.numFakePlayers.text.toString().toInt(),
-                    binding.numMinutes.text.toString().toInt()
-                )
-
-                viewModel.navigate(
+                nav.navigate(
                     PlayerCountFragmentDirections.actionPlayerCountFragmentToRoleCheckerFragment(
                         args.wordList, players
                     )
@@ -97,21 +90,15 @@ class PlayerCountFragment : BaseFragment(R.layout.fragment_player_count) {
         }
 
         binding.btnMinusTotal.setOnClickListener {
-            if (binding.numTotalPlayers.text.toString().toInt() >= 4) {
-                viewModel.updateTotalPlayers(false)
-            }
+            viewModel.updateTotalPlayers(false)
         }
 
         binding.btnMinusFake.setOnClickListener {
-            if (binding.numFakePlayers.text.toString().toInt() >= 2) {
-                viewModel.updateTotalSpies(false)
-            }
+            viewModel.updateTotalSpies(false)
         }
 
         binding.btnMinusMinute.setOnClickListener {
-            if (binding.numMinutes.text.toString().toInt() >= 2) {
-                viewModel.updateTotalMins(false)
-            }
+            viewModel.updateTotalMins(false)
         }
     }
 }

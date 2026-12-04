@@ -13,12 +13,10 @@
         <action
             android:id="@+id/action_selectLangFragment_to_selectTypeFragment"
             app:destination="@id/selectTypeFragment"
-            app:enterAnim="@anim/anim_in_right"
-            app:popUpToInclusive="true"
-            app:exitAnim="@anim/anim_slide_out_right"
-            app:popEnterAnim="@anim/anim_in_left"
-            app:popExitAnim="@anim/anim_slide_out_left"
-            app:popUpTo="@id/selectTypeFragment" />
+            app:enterAnim="@animator/nav_fade_in"
+            app:exitAnim="@animator/nav_fade_out"
+            app:popEnterAnim="@animator/nav_fade_in"
+            app:popExitAnim="@animator/nav_fade_out" />
     </fragment>
     <fragment
         android:id="@+id/selectTypeFragment"
@@ -28,18 +26,18 @@
         <action
             android:id="@+id/action_selectTypeFragment_to_playerCountFragment"
             app:destination="@id/playerCountFragment"
-            app:enterAnim="@anim/anim_in_right"
-            app:exitAnim="@anim/anim_slide_out_right"
-            app:popEnterAnim="@anim/anim_in_left"
-            app:popExitAnim="@anim/anim_slide_out_left" />
+            app:enterAnim="@animator/nav_fade_in"
+            app:exitAnim="@animator/nav_fade_out"
+            app:popEnterAnim="@animator/nav_fade_in"
+            app:popExitAnim="@animator/nav_fade_out" />
 
         <action
             android:id="@+id/action_selectTypeFragment_to_viewRulesFragment"
             app:destination="@id/viewRulesFragment"
-            app:enterAnim="@anim/slide_up"
-            app:exitAnim="@anim/slide_down"
-            app:popEnterAnim="@anim/slide_up"
-            app:popExitAnim="@anim/slide_down" />
+            app:enterAnim="@animator/nav_fade_in"
+            app:exitAnim="@animator/nav_fade_out"
+            app:popEnterAnim="@animator/nav_fade_in"
+            app:popExitAnim="@animator/nav_fade_out" />
 
     </fragment>
     <fragment
@@ -50,11 +48,11 @@
         <action
             android:id="@+id/action_playerCountFragment_to_roleCheckerFragment"
             app:destination="@id/roleCheckerFragment"
-            app:enterAnim="@anim/slide_up"
-            app:exitAnim="@anim/slide_down"
+            app:enterAnim="@animator/nav_fade_in"
+            app:exitAnim="@animator/nav_fade_out"
             app:launchSingleTop="true"
-            app:popEnterAnim="@anim/slide_up"
-            app:popExitAnim="@anim/slide_down" />
+            app:popEnterAnim="@animator/nav_fade_in"
+            app:popExitAnim="@animator/nav_fade_out" />
         <argument
             android:name="wordList"
             app:argType="string" />

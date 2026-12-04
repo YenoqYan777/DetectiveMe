@@ -2,26 +2,17 @@ package com.detectiveme.ui.selectType
 
 import android.content.Context
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import androidx.lifecycle.ViewModelProviders
 import com.detectiveme.R
-import com.detectiveme.base.BaseFragment
-import com.detectiveme.base.BaseViewModel
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.detectiveme.databinding.FragmentSelectTypeBinding
 import com.detectiveme.halper.LocaleHelper
 
 
-class SelectTypeFragment : BaseFragment(R.layout.fragment_select_type) {
+class SelectTypeFragment : Fragment(R.layout.fragment_select_type) {
     private val sharedPrefFile = "kotlinsharedpreference"
     private val LANG_KEY = "lang"
-
-    // Important modules
-    private lateinit var binding: FragmentSelectTypeBinding
-    private val viewModel: SelectTypeViewModel by lazy {
-        ViewModelProviders.of(this).get(SelectTypeViewModel::class.java)
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,50 +24,28 @@ class SelectTypeFragment : BaseFragment(R.layout.fragment_select_type) {
 
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        binding = FragmentSelectTypeBinding.inflate(inflater)
-        return binding.root
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        onButtonsClicked()
+        val binding = FragmentSelectTypeBinding.bind(view)
+        binding.btnBackList.setOnClickListener {
+            findNavController().popBackStack()
+        }
+
+        binding.btnTypeAnimals.setOnClickListener { openCollection("animals") }
+        binding.btnTypePlaces.setOnClickListener { openCollection("places") }
+        binding.btnTypeProf.setOnClickListener { openCollection("profs") }
+        binding.btnRules.setOnClickListener {
+            val nav = findNavController()
+            if (nav.currentDestination?.id == R.id.selectTypeFragment) {
+                nav.navigate(SelectTypeFragmentDirections.actionSelectTypeFragmentToViewRulesFragment())
+            }
+        }
     }
 
-    override fun getViewModel(): BaseViewModel = viewModel
-
-    private fun onButtonsClicked() {
-        binding.btnBackList.setOnClickListener {
-            viewModel.navigateBack()
-        }
-
-        binding.btnTypeAnimals.setOnClickListener {
-            viewModel.navigate(
-                SelectTypeFragmentDirections.actionSelectTypeFragmentToPlayerCountFragment(
-                    "animals"
-                )
-            )
-        }
-        binding.btnTypePlaces.setOnClickListener {
-            viewModel.navigate(
-                SelectTypeFragmentDirections.actionSelectTypeFragmentToPlayerCountFragment(
-                    "places"
-                )
-            )
-        }
-        binding.btnTypeProf.setOnClickListener {
-            viewModel.navigate(
-                SelectTypeFragmentDirections.actionSelectTypeFragmentToPlayerCountFragment(
-                    "profs"
-                )
-            )
-        }
-
-        binding.btnRules.setOnClickListener {
-            viewModel.navigate(SelectTypeFragmentDirections.actionSelectTypeFragmentToViewRulesFragment())
+    private fun openCollection(category: String) {
+        val nav = findNavController()
+        if (nav.currentDestination?.id == R.id.selectTypeFragment) {
+            nav.navigate(SelectTypeFragmentDirections.actionSelectTypeFragmentToPlayerCountFragment(category))
         }
     }
 }

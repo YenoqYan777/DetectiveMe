@@ -4,16 +4,13 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
-import androidx.lifecycle.ViewModelProviders
 import com.detectiveme.R
-import com.detectiveme.base.BaseFragment
-import com.detectiveme.base.BaseViewModel
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.detectiveme.databinding.FragmentSelectLangBinding
 import com.detectiveme.halper.LocaleHelper
 
-class SelectLangFragment : BaseFragment(R.layout.fragment_select_lang) {
-    private lateinit var binding: FragmentSelectLangBinding
-    private lateinit var viewModel: SelectLangViewModel
+class SelectLangFragment : Fragment(R.layout.fragment_select_lang) {
 
     private val sharedPrefFile = "kotlinsharedpreference"
     private val LANG_KEY = "lang"
@@ -31,10 +28,8 @@ class SelectLangFragment : BaseFragment(R.layout.fragment_select_lang) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding = FragmentSelectLangBinding.bind(view)
         initSharedPref()
-        initViewModel()
-        onLangSelectedListener()
+        onLangSelectedListener(FragmentSelectLangBinding.bind(view))
     }
 
     private fun initSharedPref() {
@@ -45,61 +40,18 @@ class SelectLangFragment : BaseFragment(R.layout.fragment_select_lang) {
     }
 
 
-    private fun initViewModel() {
-        viewModel = ViewModelProviders.of(this).get(SelectLangViewModel::class.java)
-
+    private fun onLangSelectedListener(binding: FragmentSelectLangBinding) {
+        binding.btnLangArm.setOnClickListener { selectLanguage("hy") }
+        binding.btnLangRu.setOnClickListener { selectLanguage("ru") }
+        binding.btnLangUs.setOnClickListener { selectLanguage("en") }
+        binding.btnLangEs.setOnClickListener { selectLanguage("es") }
     }
 
-    override fun getViewModel(): BaseViewModel = viewModel
-
-    private fun onLangSelectedListener() {
-        binding.apply {
-            btnLangArm.setOnClickListener {
-                sharedPreferences.edit().putString(LANG_KEY, "hy").apply()
-                LocaleHelper().setLocale(
-                    requireContext(),
-                    sharedPreferences.getString(LANG_KEY, "en")!!
-                )
-                viewModel.navigate(
-                    SelectLangFragmentDirections.actionSelectLangFragmentToSelectTypeFragment()
-                )
-            }
-            btnLangRu.setOnClickListener {
-                sharedPreferences.edit().putString(LANG_KEY, "ru").apply()
-                LocaleHelper().setLocale(
-                    requireContext(),
-                    sharedPreferences.getString(LANG_KEY, "en")!!
-                )
-
-                viewModel.navigate(
-                    SelectLangFragmentDirections.actionSelectLangFragmentToSelectTypeFragment()
-                )
-            }
-            btnLangUs.setOnClickListener {
-                sharedPreferences.edit().putString(LANG_KEY, "en").apply()
-                LocaleHelper().setLocale(
-                    requireContext(),
-                    sharedPreferences.getString(LANG_KEY, "en")!!
-                )
-
-                viewModel.navigate(
-                    SelectLangFragmentDirections.actionSelectLangFragmentToSelectTypeFragment()
-                )
-            }
-            btnLangEs.setOnClickListener {
-                sharedPreferences.edit().putString(LANG_KEY, "es").apply()
-                LocaleHelper().setLocale(
-                    requireContext(),
-                    sharedPreferences.getString(LANG_KEY, "en")!!
-                )
-
-                viewModel.navigate(
-                    SelectLangFragmentDirections.actionSelectLangFragmentToSelectTypeFragment()
-                )
-            }
-        }
-
+    private fun selectLanguage(language: String) {
+        val nav = findNavController()
+        if (nav.currentDestination?.id != R.id.selectLangFragment) return
+        sharedPreferences.edit().putString(LANG_KEY, language).apply()
+        LocaleHelper().setLocale(requireContext(), language)
+        nav.navigate(SelectLangFragmentDirections.actionSelectLangFragmentToSelectTypeFragment())
     }
-
-
 }

@@ -1,209 +1,85 @@
 package com.detectiveme.ui.roleChecker
 
-import android.content.Context
 import android.os.Bundle
-import android.os.CountDownTimer
-import android.view.LayoutInflater
 import android.view.View
-import android.view.View.INVISIBLE
-import android.view.View.VISIBLE
-import android.view.ViewGroup
-import androidx.lifecycle.ViewModelProviders
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.detectiveme.R
-import com.detectiveme.base.BaseFragment
-import com.detectiveme.base.BaseViewModel
 import com.detectiveme.databinding.FragmentRoleCheckerBinding
-import com.detectiveme.halper.LocaleHelper
-import com.detectiveme.ui.roleChecker.RoleCheckerViewModel.Companion.wordToShow
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.MobileAds
-import java.util.*
 
-class RoleCheckerFragment : BaseFragment(R.layout.fragment_role_checker) {
-    private val sharedPrefFile = "kotlinsharedpreference"
-    private val LANG_KEY = "lang"
-
-    private lateinit var binding: FragmentRoleCheckerBinding
-    private val viewModel: RoleCheckerViewModel by lazy {
-        ViewModelProviders.of(this).get(RoleCheckerViewModel::class.java)
-    }
-
+class RoleCheckerFragment : Fragment(R.layout.fragment_role_checker) {
+    private val round: RoleCheckerViewModel by viewModels()
     private val args: RoleCheckerFragmentArgs by navArgs()
-    private lateinit var KEY: String
-    private lateinit var players: IntArray
-    private var isRoleVisible = false
-    private var isTimerStarted: Boolean? = null
-
-    private val random = Random()
-    private var totalP = 0
-    private var fakeP = 0
-    private var totalNormalP = 0
-    private var mins = 0
-    private var count = 1
-    private var fakeCount = 1
-    private var normPlayerCount = 1
-
-    private var spy = ""
-    private var show = ""
-    private var hide = ""
-    private var finish = ""
-    private var startTimer = ""
-
-
-    private lateinit var animals: List<String>
-    private lateinit var profs: List<String>
-    private lateinit var places: List<String>
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        LocaleHelper().setLocale(
-            requireContext(),
-            requireActivity().getSharedPreferences(sharedPrefFile, Context.MODE_PRIVATE)
-                .getString(LANG_KEY, "en")!!
-        )
-        this.retainInstance = true
-    }
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        binding = FragmentRoleCheckerBinding.inflate(inflater)
-        binding.apply {
-            txtRole.visibility = INVISIBLE
-            btnSeeHide.text = resources.getString(R.string.show)
-        }
-        return binding.root
-    }
+    private var binding: FragmentRoleCheckerBinding? = null
+    private val tick = Runnable { render() }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        initAd()
-        hideShowRole()
-        KEY = args.wordList
-        players = args.players
-        totalP = players[0]
-        fakeP = players[1]
-        mins = players[2]
-        totalNormalP = players[0] - fakeP
-        viewModel.getRandomWordToShow(
-            when (KEY) {
-                "animals" -> animals
-                "profs" -> profs
-                else -> places
-            }
-        )
-
-    }
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        LocaleHelper().setLocale(
-            requireContext(),
-            requireActivity().getSharedPreferences(sharedPrefFile, Context.MODE_PRIVATE)
-                .getString(LANG_KEY, "en")!!
-        )
-
-        animals = requireContext().resources.getStringArray(R.array.animals).toList()
-        profs = requireContext().resources.getStringArray(R.array.profs).toList()
-        places = requireContext().resources.getStringArray(R.array.places).toList()
-
-        spy = requireContext().resources.getString(R.string.spy)
-        show = requireContext().resources.getString(R.string.show)
-        hide = requireContext().resources.getString(R.string.hide)
-        finish = requireContext().resources.getString(R.string.finish)
-        startTimer = requireContext().resources.getString(R.string.start_timer)
-
-    }
-
-    override fun onViewStateRestored(savedInstanceState: Bundle?) {
-        super.onViewStateRestored(savedInstanceState)
-        onCreate(savedInstanceState)
-    }
-
-    override fun getViewModel(): BaseViewModel = viewModel
-
-    private fun initAd() {
+        val ui = FragmentRoleCheckerBinding.bind(view)
+        binding = ui
+        val words = when (args.wordList) {
+            "animals" -> R.array.animals
+            "profs" -> R.array.profs
+            else -> R.array.places
+        }
+        round.initialize(resources.getStringArray(words), args.players[0], args.players[1])
         MobileAds.initialize(requireContext()) {}
-        val adRequest = AdRequest.Builder().build()
-        binding.adView.loadAd(adRequest)
-    }
-
-    private fun hideShowRole() {
-        binding.btnSeeHide.setOnClickListener {
-            if (isRoleVisible) {
-                roleIsVisible()
-            } else {
-                roleNotVisible()
-            }
+        ui.adView.loadAd(AdRequest.Builder().build())
+        ui.btnSeeHide.setOnClickListener {
+            round.advance(args.players[2])
+            render()
         }
     }
 
-    private fun roleIsVisible() {
-        if (count > totalP) {
-            if (isTimerStarted != null) {
-                if (isTimerStarted == true) {
-                    viewModel.navigateBack()
-                } else {
-                    startTimer()
-                }
-            } else {
-                binding.txtRole.text = mins.toString()
-                binding.btnSeeHide.text = startTimer
-                binding.txtRole.visibility = VISIBLE
+    override fun onResume() {
+        super.onResume()
+        render()
+    }
 
-                isTimerStarted = false
+    private fun render() {
+        val ui = binding ?: return
+        ui.root.removeCallbacks(tick)
+        val phase = round.phase
+        val seconds = round.remainingSeconds
+        if (phase == RoundPhase.FINISHED || (phase == RoundPhase.TIMING && seconds == 0L)) {
+            val nav = findNavController()
+            if (isResumed && nav.currentDestination?.id == R.id.roleCheckerFragment) nav.popBackStack()
+            return
+        }
+        ui.txtRole.visibility = if (phase == RoundPhase.HIDDEN) View.INVISIBLE else View.VISIBLE
+        when (phase) {
+            RoundPhase.HIDDEN -> {
+                ui.txtRole.text = ""
+                ui.btnSeeHide.setText(R.string.show)
             }
-
-        } else {
-            binding.btnSeeHide.text = show
-            binding.txtRole.visibility = INVISIBLE
-
-            isRoleVisible = false
+            RoundPhase.REVEALED -> {
+                ui.txtRole.text = round.visibleWord ?: getString(R.string.spy)
+                ui.btnSeeHide.setText(R.string.hide)
+            }
+            RoundPhase.READY -> {
+                ui.txtRole.text = args.players[2].toString()
+                ui.btnSeeHide.setText(R.string.start_timer)
+            }
+            RoundPhase.TIMING -> {
+                ui.txtRole.text = "%d:%02d".format(seconds / 60, seconds % 60)
+                ui.btnSeeHide.setText(R.string.finish)
+                ui.root.postDelayed(tick, 1000)
+            }
+            RoundPhase.FINISHED -> Unit
         }
     }
 
-    private fun roleNotVisible() {
-        if (count <= totalP) {
-            if (fakeCount <= fakeP && normPlayerCount <= totalNormalP) {
-                val chooser = random.nextBoolean()
-                if (chooser) {
-                    binding.txtRole.text = spy
-                    fakeCount++
-                } else {
-                    binding.txtRole.text = wordToShow
-                    normPlayerCount++
-                }
-            } else if (fakeCount > fakeP) {
-                binding.txtRole.text = wordToShow
-            } else {
-                binding.txtRole.text = spy
-            }
-            count++
-            binding.txtRole.visibility = VISIBLE
-            binding.btnSeeHide.text = hide
-            isRoleVisible = true
-        }
+    override fun onPause() {
+        binding?.root?.removeCallbacks(tick)
+        super.onPause()
     }
 
-    private fun startTimer() {
-        object : CountDownTimer((mins.toString().toLong()) * 60000, 1000) {
-            override fun onTick(millisUntilFinished: Long) {
-                val minutes = millisUntilFinished / 60000
-                val seconds = millisUntilFinished % 60000 / 1000
-                val textToShowForTimer = "$minutes : $seconds"
-                binding.txtRole.text = textToShowForTimer
-            }
-
-            override fun onFinish() {
-                viewModel.navigateBack()
-            }
-        }.start()
-        binding.btnSeeHide.text = finish
-        binding.txtRole.visibility = VISIBLE
-        isTimerStarted = true
+    override fun onDestroyView() {
+        binding?.adView?.destroy()
+        binding = null
+        super.onDestroyView()
     }
-
-
 }

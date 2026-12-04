@@ -1,12 +1,10 @@
 package com.detectiveme.ui.playerCount
 
-import android.app.Application
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.detectiveme.base.BaseViewModel
-import com.detectiveme.ui.roleChecker.RoleCheckerViewModel
 
-class PlayerCountViewModel(application: Application) : BaseViewModel(application) {
+class PlayerCountViewModel : ViewModel() {
     companion object{
         var activityOpenCount = 0
     }
@@ -25,38 +23,24 @@ class PlayerCountViewModel(application: Application) : BaseViewModel(application
     val totalMins: LiveData<Int>
         get() = _totalMins
 
+    fun roundSettings(): IntArray? {
+        val players = _totalPlayers.value!!
+        val spies = _totalSpies.value!!
+        return if (players > spies) intArrayOf(players, spies, _totalMins.value!!) else null
+    }
+
     fun updateTotalPlayers(isIncreased: Boolean) {
-        when (isIncreased) {
-            true -> {
-                _totalPlayers.value = _totalPlayers.value?.plus(1)
-            }
-            else -> {
-                _totalPlayers.value = _totalPlayers.value?.minus(1)
-            }
-        }
+        val current = _totalPlayers.value!!
+        _totalPlayers.value = if (isIncreased) current + 1 else (current - 1).coerceAtLeast(3)
     }
 
     fun updateTotalSpies(isIncreased: Boolean) {
-        when (isIncreased) {
-            true -> {
-                _totalSpies.value = _totalSpies.value?.plus(1)
-            }
-            else -> {
-                _totalSpies.value = _totalSpies.value?.minus(1)
-            }
-        }
+        val current = _totalSpies.value!!
+        _totalSpies.value = if (isIncreased) current + 1 else (current - 1).coerceAtLeast(1)
     }
 
     fun updateTotalMins(isIncreased: Boolean) {
-
-        when (isIncreased) {
-            true -> {
-                _totalMins.value = _totalMins.value?.plus(1)
-            }
-            else -> {
-                _totalMins.value = _totalMins.value?.minus(1)
-            }
-        }
+        val current = _totalMins.value!!
+        _totalMins.value = if (isIncreased) current + 1 else (current - 1).coerceAtLeast(1)
     }
-
 }
