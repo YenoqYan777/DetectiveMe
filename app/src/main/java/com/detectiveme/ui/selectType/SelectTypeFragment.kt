@@ -27,6 +27,7 @@ class SelectTypeFragment : Fragment(R.layout.fragment_select_type) {
         binding.btnTypeAnimals.setOnClickListener { openCollection("animals") }
         binding.btnTypePlaces.setOnClickListener { openCollection("places") }
         binding.btnTypeProf.setOnClickListener { openCollection("profs") }
+        binding.btnTypeFood.setOnClickListener { openCollection("food") }
         binding.btnRules.setOnClickListener {
             val nav = findNavController()
             if (nav.currentDestination?.id == R.id.selectTypeFragment) {

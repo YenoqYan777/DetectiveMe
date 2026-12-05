@@ -225,4 +225,27 @@
     <string name="add_spy">Добавить шпиона</string>
     <string name="remove_minute">Убавить минуту</string>
     <string name="add_minute">Добавить минуту</string>
+    <string name="category_food">Еда и напитки</string>
+    <string-array name="food">
+        <item>Пицца</item>
+        <item>Суши</item>
+        <item>Бургер</item>
+        <item>Кофе</item>
+        <item>Мороженое</item>
+        <item>Шоколад</item>
+        <item>Суп</item>
+        <item>Салат</item>
+        <item>Хлеб</item>
+        <item>Паста</item>
+        <item>Мёд</item>
+        <item>Чай</item>
+        <item>Сыр</item>
+        <item>Блины</item>
+        <item>Арбуз</item>
+        <item>Лимонад</item>
+        <item>Попкорн</item>
+        <item>Сэндвич</item>
+        <item>Торт</item>
+        <item>Яблоко</item>
+    </string-array>
 </resources>

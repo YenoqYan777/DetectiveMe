@@ -162,7 +162,7 @@
                         app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
                 <LinearLayout
-                    android:id="@+id/btnRules"
+                    android:id="@+id/btnTypeFood"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:layout_margin="@dimen/choice_card_margin"
@@ -171,7 +171,8 @@
                     android:gravity="center"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/rules_case"
+                    android:background="@drawable/choice_mint"
+                    android:foreground="?attr/selectableItemBackground"
                     app:layout_constraintDimensionRatio="H,4:5"
                     app:layout_constraintWidth_max="260dp"
                     app:layout_constraintStart_toStartOf="@id/column1"
@@ -181,26 +182,57 @@
                         android:layout_width="match_parent"
                         android:layout_height="0dp"
                         android:layout_weight="1"
-                        android:padding="7dp"
-                        android:rotation="-7"
+                        android:padding="12dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/toy_handbook" />
+                        android:src="@drawable/toy_food" />
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:gravity="center"
                         android:maxLines="1"
                         android:fontFamily="sans-serif-medium"
-                        android:textStyle="bold"
-                        android:text="@string/rules"
-                        android:textColor="#FFE5B4"
+                        android:text="@string/category_food"
+                        android:textColor="@color/darkTextColor"
                         app:autoSizeTextType="uniform"
                         app:autoSizeMinTextSize="10sp"
                         app:autoSizeMaxTextSize="26sp"
                         app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
-
+            <LinearLayout
+                android:id="@+id/btnRules"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/choice_card_margin"
+                android:background="@drawable/rules_case"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:padding="10dp">
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:rotation="-7"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/toy_handbook" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="@string/rules"
+                    android:textColor="#FFE5B4"
+                    android:textStyle="bold"
+                    android:textSize="24sp" />
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="14dp"
+                    android:importantForAccessibility="no"
+                    android:rotation="180"
+                    app:tint="#FFE5B4"
+                    android:src="@drawable/ic_back" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </layout>

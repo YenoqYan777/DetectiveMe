@@ -30,6 +30,7 @@ class RoleCheckerFragment : Fragment(R.layout.fragment_role_checker) {
 
         val words = when (args.wordList) {
             "animals" -> R.array.animals
+            "food" -> R.array.food
             "profs" -> R.array.profs
             else -> R.array.places
         }

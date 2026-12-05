@@ -220,4 +220,27 @@
   <string name="rules_step4_title">4. Ganar y perder</string>
   <string name="rules_step4_body">Un espía puede decir la palabra en voz alta en cualquier momento. Si acierta, gana la ronda. Si se equivoca, pierde.\n\nCuando se acabe el tiempo, todos levantan la mano y, a la cuenta de tres, señalan a un sospechoso. Si la mayoría señala a un espía, gana el grupo. Si señala a otro jugador o hay empate, ganan los espías.</string>
 
+    <string name="category_food">Comida y bebidas</string>
+    <string-array name="food">
+        <item>Pizza</item>
+        <item>Sushi</item>
+        <item>Hamburguesa</item>
+        <item>Café</item>
+        <item>Helado</item>
+        <item>Chocolate</item>
+        <item>Sopa</item>
+        <item>Ensalada</item>
+        <item>Pan</item>
+        <item>Pasta</item>
+        <item>Miel</item>
+        <item>Té</item>
+        <item>Queso</item>
+        <item>Panqueque</item>
+        <item>Sandía</item>
+        <item>Limonada</item>
+        <item>Palomitas</item>
+        <item>Sándwich</item>
+        <item>Pastel</item>
+        <item>Manzana</item>
+    </string-array>
 </resources>

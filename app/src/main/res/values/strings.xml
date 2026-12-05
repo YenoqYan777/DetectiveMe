@@ -233,4 +233,27 @@
     <string name="add_spy">Add a spy</string>
     <string name="remove_minute">Subtract one minute</string>
     <string name="add_minute">Add one minute</string>
+    <string name="category_food">Food &amp; Drinks</string>
+    <string-array name="food">
+        <item>Pizza</item>
+        <item>Sushi</item>
+        <item>Burger</item>
+        <item>Coffee</item>
+        <item>Ice Cream</item>
+        <item>Chocolate</item>
+        <item>Soup</item>
+        <item>Salad</item>
+        <item>Bread</item>
+        <item>Pasta</item>
+        <item>Honey</item>
+        <item>Tea</item>
+        <item>Cheese</item>
+        <item>Pancake</item>
+        <item>Watermelon</item>
+        <item>Lemonade</item>
+        <item>Popcorn</item>
+        <item>Sandwich</item>
+        <item>Cake</item>
+        <item>Apple</item>
+    </string-array>
 </resources>

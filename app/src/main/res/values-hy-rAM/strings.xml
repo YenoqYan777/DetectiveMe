@@ -224,4 +224,27 @@
     <string name="add_spy">Ավելացնել լրտես</string>
     <string name="remove_minute">Պակասեցնել մեկ րոպե</string>
     <string name="add_minute">Ավելացնել մեկ րոպե</string>
+    <string name="category_food">Սնունդ և ըմպելիք</string>
+    <string-array name="food">
+        <item>Պիցցա</item>
+        <item>Սուշի</item>
+        <item>Բուրգեր</item>
+        <item>Սուրճ</item>
+        <item>Պաղպաղակ</item>
+        <item>Շոկոլադ</item>
+        <item>Ապուր</item>
+        <item>Աղցան</item>
+        <item>Հաց</item>
+        <item>Մակարոն</item>
+        <item>Մեղր</item>
+        <item>Թեյ</item>
+        <item>Պանիր</item>
+        <item>Նրբաբլիթ</item>
+        <item>Ձմերուկ</item>
+        <item>Լիմոնադ</item>
+        <item>Պոպկորն</item>
+        <item>Սենդվիչ</item>
+        <item>Տորթ</item>
+        <item>Խնձոր</item>
+    </string-array>
 </resources>
